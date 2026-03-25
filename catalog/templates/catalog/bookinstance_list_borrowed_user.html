@@ -1,0 +1,16 @@
+{% extends "catalog/base_generic.html" %}
+
+{% block content %}
+    <h1>Libros prestados</h1>
+
+    <ul>
+      {% for bookinst in bookinstance_list %}
+      <li class="{% if bookinst.is_overdue %}text-danger{% endif %}">
+        <a href="{% url 'book-detail' bookinst.book.pk %}">{{ bookinst.book.title }}</a> 
+        ({{ bookinst.due_back }})
+      </li>
+      {% empty %}
+        <li>No tienes libros prestados actualmente.</li>
+      {% endfor %}
+    </ul>
+{% endblock %}

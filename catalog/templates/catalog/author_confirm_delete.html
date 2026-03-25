@@ -1,0 +1,11 @@
+{% extends "catalog/base_generic.html" %}
+
+{% block content %}
+  <h1>Borrar Autor: {{ author }}</h1>
+  <p>¿Estás seguro de que quieres borrar al autor?</p>
+
+  <form action="" method="POST">
+    {% csrf_token %}
+    <input type="submit" value="Sí, borrar.">
+  </form>
+{% endblock %}
